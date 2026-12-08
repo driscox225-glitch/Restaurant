@@ -3,76 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Gourmet - Restaurant</title>
+    <title>AFRICAN-FOOD - Restaurant Africain</title>
 
-
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
     <style>
         
+        :root {
+            --african-orange: #d97706;
+            --african-red: #b91c1c;
+            --african-green: #15803d;
+            --african-yellow: #fbbf24;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-                        url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1600') center/cover no-repeat;
-            height: 100vh;
-            min-height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+                        url('https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=1600') center/cover no-repeat;
+            min-height: 90vh;
             color: white;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .btn-african {
+            background-color: var(--african-orange);
+            color: white;
             font-weight: 700;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-african:hover {
+            background-color: var(--african-red);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
         }
 
         
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--african-yellow) !important;
+        }
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--african-yellow) !important;
+        }
+
+       
+        .menu-card {
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
         .menu-card img {
             height: 220px;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            transition: transform 0.5s;
         }
-
         .menu-card:hover img {
             transform: scale(1.08);
         }
-
-        .menu-card {
-            overflow: hidden;
-            transition: box-shadow 0.3s;
+        .price-badge {
+            background-color: var(--african-green);
+            color: white;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
         }
 
-        .menu-card:hover {
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        
+       
         .about-img {
             height: 100%;
-            min-height: 350px;
+            min-height: 380px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
         }
 
-        /* ===== FOOTER ===== */
+       
+        .section-title {
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--african-orange), var(--african-red));
+            border-radius: 2px;
+        }
+
+        /*  FOOTER  */
         footer a {
-            transition: color 0.3s;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
         }
-
         footer a:hover {
-            color: #ffc107 !important;
+            color: var(--african-yellow) !important;
+            transform: translateY(-3px);
         }
     </style>
 </head>
 <body>
 
-<!-- ===================== NAVBAR ===================== -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+<!--NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
     <div class="container">
-        <a class="navbar-brand fw-bold fs-4" href="#">
-            <i class="bi bi-egg-fried"></i> Le Gourmet
+        <a class="navbar-brand fs-4" href="#accueil">
+            <i class="bi bi-egg-fried me-1"></i> AFRICAN-FOOD
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -86,69 +151,234 @@
         </div>
     </div>
 </nav>
-<!-- Acceuil -->
+
+
 <section id="accueil" class="hero d-flex align-items-center text-center">
     <div class="container">
-        <h1 class="mb-4">Bienvenue au Gourmet</h1>
-        <p class="lead mb-4">Savourez des plats préparés avec passion et des ingrédients frais</p>
-        <a href="#menu" class="btn btn-warning btn-lg px-5 fw-bold">Découvrir le menu</a>
+        <h1 class="mb-4">Bienvenue chez AFRICAN-FOOD</h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 700px;">
+            Découvrez les délices culinaires de l'Afrique, préparés avec passion et authenticité.
+            Un voyage de saveurs à travers tout le continent.
+        </p>
+        <p class="mb-4 fst-italic"><strong>Saveurs authentiques, émotions garanties.</strong></p>
+        <a href="#menu" class="btn btn-african btn-lg px-5 py-3">
+            <i class="bi bi-arrow-down-circle me-2"></i>Découvrir le menu
+        </a>
     </div>
 </section>
-<!-- Menu -->
+
+<!-- MENU  -->
 <section id="menu" class="py-5 bg-light">
     <div class="container">
-        <h2 class="text-center mb-5 fw-bold">Notre Menu</h2>
+        <div class="text-center mb-5">
+            <h2 class="section-title fs-1">Notre Menu</h2>
+            <p class="text-muted mt-3">Un voyage gustatif à travers le continent africain</p>
+        </div>
 
+        <!-- ENTRÉES -->
+        <h3 class="fw-bold mb-4 mt-2">
+            <i class="bi bi-basket text-warning me-2"></i>Entrées
+        </h3>
+        <div class="row g-4 mb-5">
+           
+            <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="./avocado-salad.jpg"
+                         class="card-img-top" alt="Salade de Mangue et Avocat">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Salade Mangue & Avocat</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Mangue fraîche, avocat, oignon rouge, coriandre et citron vert (Afrique de l'Ouest).
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">4 500 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="./close-up-fried-banana.jpg"
+                         class="card-img-top" alt="Alloco">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Alloco</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Bananes plantain frites, croustillantes à l'extérieur et fondantes à l'intérieur (Côte d'Ivoire).
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">3 000 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="chicken-kebab-table.jpg"
+                         class="card-img-top" alt="Brochettes de Poulet Yassa">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Brochettes Poulet Yassa</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Poulet mariné au citron et aux oignons, grillé à la perfection (Sénégal).
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">5 500 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--  PLATS PRINCIPAUX -->
+        <h3 class="fw-bold mb-4">
+            <i class="bi bi-fire text-danger me-2"></i>Plats principaux
+        </h3>
+        <div class="row g-4 mb-5">
+           
+            <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="./beef-chicken-kebab-bbq-with-roasted-grilled-potatoes-tomatoes-served-with-rice.jpg"
+                         class="card-img-top" alt="Thiéboudienne">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Thiéboudienne</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Riz mijoté au poisson et aux légumes dans une sauce tomate parfumée (Sénégal).
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">8 500 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="./Easy Nigerian Jollof Rice with Grilled Chicken 🍗🍚.jpg"
+                         class="card-img-top" alt="Jollof Rice">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Jollof Rice</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Riz savoureux cuit dans une sauce tomate épicée, servi avec du poulet grillé (Afrique de l'Ouest).
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">7 500 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="./téléchargement.jpg"
+                         class="card-img-top" alt="Poulet Moambé">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Poulet Moambé</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Poulet mijoté dans une sauce onctueuse à base de noix de palme et d'épices (Congo).
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">9 000 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <h3 class="fw-bold mb-4">
+            <i class="bi bi-cup-hot text-success me-2"></i>Desserts
+        </h3>
         <div class="row g-4">
-            
+           
             <div class="col-md-6 col-lg-4">
-                <div class="card menu-card h-100 border-0 shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
-                         class="card-img-top" alt="Pizza Margherita">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Pizza Margherita</h5>
-                        <p class="card-text text-muted">
-                            Pâte fine, sauce tomate maison, mozzarella fondante et basilic frais.
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="./téléchargement (1).jpg"
+                         class="card-img-top" alt="Thiakry">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Thiakry</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Couscous de mil sucré, mélangé à du lait caillé et parfumé à la vanille (Sénégal).
                         </p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge bg-warning text-dark fs-6">12 000 FCFA</span>
-                            <button class="btn btn-outline-dark btn-sm">Commander</button>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">3 500 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
-
             
             <div class="col-md-6 col-lg-4">
-                <div class="card menu-card h-100 border-0 shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"
-                         class="card-img-top" alt="Burger Gourmet">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Burger Gourmet</h5>
-                        <p class="card-text text-muted">
-                            Viande de bœuf grillée, cheddar affiné, salade croustillante et sauce maison.
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="./Malva Pudding.jpg"
+                         class="card-img-top" alt="Malva Pudding">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Malva Pudding</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Gâteau moelleux sud-africain imbibé d'une sauce caramel crémeuse.
                         </p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge bg-warning text-dark fs-6">10 500 FCFA</span>
-                            <button class="btn btn-outline-dark btn-sm">Commander</button>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">4 000 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
-
             
             <div class="col-md-6 col-lg-4">
-                <div class="card menu-card h-100 border-0 shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600"
-                         class="card-img-top" alt="Salade César">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Salade César</h5>
-                        <p class="card-text text-muted">
-                            Laitue croquante, poulet grillé, parmesan et croûtons dorés.
+                <div class="card menu-card h-100 shadow-sm">
+                    <img src="./Puff Puff (Deep-Fried Dough).jpg"
+                         class="card-img-top" alt="Puff-Puff">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Puff-Puff</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Petites boules de pâte frites, moelleuses à l'intérieur et saupoudrées de sucre (Nigeria).
                         </p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge bg-warning text-dark fs-6">8 000 FCFA</span>
-                            <button class="btn btn-outline-dark btn-sm">Commander</button>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="price-badge">2 500 FCFA</span>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -157,43 +387,53 @@
     </div>
 </section>
 
-<!-- a propos -->
+<!-- À PROPOS -->
 <section id="apropos" class="py-5">
     <div class="container">
-        <div class="row align-items-center g-4">
+        <div class="text-center mb-5">
+            <h2 class="section-title fs-1">À propos de nous</h2>
+        </div>
+
+        <div class="row align-items-center g-5">
             <!-- Colonne image -->
             <div class="col-lg-6">
-                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800"
-                     alt="Notre restaurant" class="img-fluid about-img shadow">
+                <img src="./De parler __ Yf.jpg"
+                     alt="Cuisine africaine authentique" class="img-fluid about-img">
             </div>
 
-           
+            <!-- Colonne texte -->
             <div class="col-lg-6">
-                <h2 class="fw-bold mb-3">À propos de nous</h2>
+                <h3 class="fw-bold mb-3">L'authenticité africaine dans votre assiette</h3>
                 <p class="text-muted">
-                    Depuis 2010, <strong>Le Gourmet</strong> réunit les amoureux de la gastronomie
-                    autour de plats authentiques préparés avec passion. Notre chef et son équipe
-                    sélectionnent chaque jour des produits frais et locaux pour vous offrir
-                    une expérience culinaire unique.
+                    Chez <strong>AFRICAN-FOOD</strong>, nous célébrons la richesse et la diversité
+                    de la cuisine africaine. Chaque plat raconte une histoire, celle d'un continent
+                    aux mille saveurs, transmise de génération en génération.
                 </p>
                 <p class="text-muted">
-                    Que ce soit pour un déjeuner rapide, un dîner romantique ou une fête entre amis,
-                    notre établissement vous accueille dans une ambiance chaleureuse et conviviale.
+                    Nos chefs passionnés sélectionnent les meilleurs ingrédients pour vous offrir
+                    une expérience culinaire inoubliable, du Sénégal à la Côte d'Ivoire, du Nigeria au Congo.
                 </p>
-                <ul class="list-unstyled">
-                    <li><i class="bi bi-check-circle-fill text-warning me-2"></i>Ingrédients frais et locaux</li>
-                    <li><i class="bi bi-check-circle-fill text-warning me-2"></i>Chef primé et passionné</li>
-                    <li><i class="bi bi-check-circle-fill text-warning me-2"></i>Cadre chaleureux et moderne</li>
+                <ul class="list-unstyled mt-4">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Recettes traditionnelles authentiques</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ingrédients frais et locaux</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ambiance chaleureuse et conviviale</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Chefs expérimentés et passionnés</li>
                 </ul>
+                <a href="#contact" class="btn btn-african mt-3 px-4 py-2">
+                    <i class="bi bi-calendar-check me-2"></i>Réserver une table
+                </a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Contact-->
+<!--  CONTACT-->
 <section id="contact" class="py-5 bg-dark text-white">
     <div class="container">
-        <h2 class="text-center mb-5 fw-bold">Contactez-nous</h2>
+        <div class="text-center mb-5">
+            <h2 class="section-title fs-1 text-white">Contactez-nous</h2>
+            <p class="text-white-50 mt-3">Réservez votre table ou envoyez-nous un message</p>
+        </div>
 
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-6">
@@ -210,11 +450,12 @@
 
                     <div class="mb-3">
                         <label for="message" class="form-label">Message</label>
-                        <textarea class="form-control" id="message" rows="4" placeholder="Votre message..." required></textarea>
+                        <textarea class="form-control" id="message" rows="4"
+                                  placeholder="Votre message..." required></textarea>
                     </div>
 
                     <div class="d-grid">
-                        <button type="submit" class="btn btn-warning btn-lg fw-bold">
+                        <button type="submit" class="btn btn-african btn-lg">
                             <i class="bi bi-send-fill me-2"></i>Envoyer
                         </button>
                     </div>
@@ -224,22 +465,24 @@
     </div>
 </section>
 
-<!-- Footer -->
+<!--  FOOTER -->
 <footer class="bg-black text-white py-4">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                <p class="mb-0">&copy; 2026 Le Gourmet. Tous droits réservés.</p>
+                <p class="mb-0">&copy; 2026 AFRICAN-FOOD. Tous les goûts réservés.</p>
             </div>
             <div class="col-md-6 text-center text-md-end">
-                <a href="#" class="text-white fs-4 me-3"><i class="bi bi-facebook"></i></a>
-                <a href="#" class="text-white fs-4 me-3"><i class="bi bi-instagram"></i></a>
-                <a href="#" class="text-white fs-4 me-3"><i class="bi bi-twitter-x"></i></a>
-                <a href="#" class="text-white fs-4"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="text-white fs-4 me-3" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-white fs-4 me-3" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-white fs-4 me-3" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="text-white fs-4" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
             </div>
         </div>
     </div>
 </footer>
+
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
